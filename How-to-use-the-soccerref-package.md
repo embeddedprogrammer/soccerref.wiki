@@ -33,6 +33,14 @@ In this case, possible simulator matches could be run between `demoteam`, `mcthu
 
 It is important to know that when using this `soccerref` scheme, you **do not use the public ROS network** (i.e., the network that all soccer teams are connected to in the lab). Gazebo simulation testing with `soccerref` is meant only to be used on one machine, and on that machine's local ROS master, which can be set by the `ROS_MASTER_URI` environment variable. Only two teams and one Gazebo simulation is meant to be run at a time.
 
+To run in this `soccerref` mode:
+
+```bash
+$ roslaunch soccerref simref.launch
+```
+
+Then, select the teams you would like to simulate play against and click `Start Game`. Based on the team name, the correct `launch` files will be run -- this is why it is important for each team to have one packaged with their team name, and to have a launch file that is called the same name.
+
 The architecture of this scheme can be seen from this `rqt_graph`-like drawing:
 
 <p align="center">
@@ -57,6 +65,14 @@ Team robot code cannot be launched from the GUI in this mode, as was done for th
 </p>
 
 When using this `soccerref` scheme, you **MUST** use the public ROS network (i.e., the network that all soccer teams are connected to in the lab). Computers and robots connect to the public ROS network by setting the `ROS_MASTER_URI` environment variable. Only two teams and one referee is meant to be run at a time using this scheme while connected to the public ROS network.
+
+To run in this `soccerref` mode:
+
+```bash
+$ roslaunch teamparker competition.launch
+```
+
+This will bring up the `soccerref` GUI in the global namespace. Then, select the teams you would like to play against and click `Start Game`. Selecting these team names is only for viewing the names on the scoreboard.
 
 The architecture of this scheme can be seen from this `rqt_graph`-like drawing:
 
@@ -84,6 +100,14 @@ Team robot code cannot be launched from the GUI in this mode, as was done for th
 </p>
 
 When using this `soccerref` scheme, you **MUST** use the public ROS network (i.e., the network that all soccer teams are connected to in the lab). Connecting to the public ROS network allows teams to test their vision processing node using the competition cameras. Computers and robots connect to the public ROS network by setting the `ROS_MASTER_URI` environment variable.
+
+To run in this `soccerref` mode:
+
+```bash
+$ roslaunch teamparker hw_testing.launch
+```
+
+This will bring up the `soccerref` GUI in the `teamparker_testing` namespace. Then, click `Start Game` and use the buttons at the top to send various `GameState` messages.
 
 The architecture of this scheme can be seen from this `rqt_graph`-like drawing:
 
