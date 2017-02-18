@@ -31,10 +31,12 @@ In this case, possible simulator matches could be run between `demoteam`, `mcthu
 <img src="https://github.com/embeddedprogrammer/soccerref/wiki/assets/soccerref.png" alt="soccerref gui" width="50%">
 </p>
 
-It is important to know that when using this `soccerref` scheme, you **do not use the public ROS network** (i.e., the network that all soccer teams are connected to in the lab). Gazebo simulation testing with `soccerref` is meant only to be used on one machine, and on that machine's local ROS master, which can be set by the `ROS_MASTER_URI` environment variable.
+It is important to know that when using this `soccerref` scheme, you **do not use the public ROS network** (i.e., the network that all soccer teams are connected to in the lab). Gazebo simulation testing with `soccerref` is meant only to be used on one machine, and on that machine's local ROS master, which can be set by the `ROS_MASTER_URI` environment variable. Only two teams and one Gazebo simulation is meant to be run at a time.
 
 The architecture of this scheme can be seen from this `rqt_graph`-like drawing:
 
 <p align="center">
 <img src="https://github.com/embeddedprogrammer/soccerref/wiki/assets/sim_scheme.png" alt="sim scheme">
 </p>
+
+Note that `soccerref` lives in the global namespace and publishes a `game_state` in the global namespace. Vision processing is taken care of by the `soccersim` package, allowing robot soccer participants to focus on their AI/strategy, motion controller, path planning, state estimation, and other hardware-dependent algorithms (see `soccersim` package for more information). Physical motor control is also taken care of by the `soccersim` package.
